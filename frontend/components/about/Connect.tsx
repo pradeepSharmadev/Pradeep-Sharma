@@ -2,7 +2,10 @@ import React from "react";
 
 const Connect = () => {
   return (
-    <section id="contact" className="bg-[var(--bg-color)] border-t border-[var(--border-color)] pt-24 pb-12">
+    <section
+      id="contact"
+      className="bg-[var(--bg-color)] border-t border-[var(--border-color)] pt-24 pb-12"
+    >
       <div className="max-w-5xl mx-auto px-8">
         <div className="mb-24 text-center md:text-left">
           <h2 className="serif-title text-4xl md:text-6xl mb-8 font-light italic">
@@ -44,13 +47,21 @@ const Connect = () => {
               LinkedIn
             </a>
             <a
+              className="nav-link"
+              href="https://www.youtube.com/@PradeepSharma-3"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              YouTube
+            </a>
+            {/* <a
               className="hover:text-[var(--accent-purple)] hover:underline transition-colors"
               href="https://leetcode.com/u/Pradeep_kumarr_sharmaa"
               target="_blank"
               rel="noopener noreferrer"
             >
               LeetCode
-            </a>
+            </a> */}
           </div>
         </div>
       </div>

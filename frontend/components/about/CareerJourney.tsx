@@ -2,7 +2,7 @@ import React from "react";
 
 const CareerJourney = () => {
   return (
-    <section className="max-w-5xl mx-auto px-8 mb-40">
+    <section id="portfolio" className="max-w-5xl mx-auto px-8 mb-40">
       <div className="grid grid-cols-1 md:grid-cols-12 gap-12">
         <div className="md:col-span-4">
           <h2 className="text-xs sans-font uppercase tracking-[0.2em] font-bold text-[var(--accent-purple)] sticky top-32">

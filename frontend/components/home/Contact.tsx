@@ -9,7 +9,7 @@ const Contact = () => {
   });
 
   const [loading, setLoading] = useState(false);
-  const [success, setSuccess] = useState(false);
+  const [status, setStatus] = useState("");
 
   const handleChange = (e: any) => {
     setFormData({
@@ -21,15 +21,28 @@ const Contact = () => {
   const handleSubmit = async (e: any) => {
     e.preventDefault();
     setLoading(true);
-    setSuccess(false);
+    setStatus("");
 
     try {
       // Simulate API call (replace with real backend)
-      await new Promise((resolve) => setTimeout(resolve, 1500));
+      // await new Promise((resolve) => setTimeout(resolve, 1500));
 
-      console.log("Form Submitted:", formData);
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ ...formData, name: formData.fullName }),
+      });
 
-      setSuccess(true);
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result.message);
+      }
+
+      setStatus(result.message);
+
       setFormData({
         fullName: "",
         email: "",
@@ -37,6 +50,9 @@ const Contact = () => {
       });
     } catch (error) {
       console.error("Error submitting form:", error);
+      setStatus(
+        error instanceof Error ? error.message : "Something went wrong.",
+      );
     } finally {
       setLoading(false);
     }
@@ -77,12 +93,20 @@ const Contact = () => {
             </a>
             <a
               className="nav-link"
+              href="https://www.youtube.com/@PradeepSharma-3"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              YouTube
+            </a>
+            {/* <a
+              className="nav-link"
               href="https://leetcode.com/u/Pradeep_kumarr_sharmaa"
               target="_blank"
               rel="noopener noreferrer"
             >
               Leetcode
-            </a>
+            </a> */}
           </div>
         </div>
         <div className="max-w-2xl mx-auto text-left pt-16">
@@ -142,12 +166,12 @@ const Contact = () => {
             </div>
 
             <div className="pt-6">
-              {success && (
+              {status && (
                 <p className="text-sm text-[var(--accent-purple)] mb-4">
-                  Message sent successfully!{" "}
+                  {status}
                   <span
                     className="ml-2 text-lg cursor-pointer text-[var(--accent-purple)]"
-                    onClick={() => setSuccess(false)}
+                    onClick={() => setStatus("")}
                   >
                     &times;
                   </span>

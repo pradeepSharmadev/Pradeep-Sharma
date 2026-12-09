@@ -27,13 +27,21 @@ const Footer = () => {
               LinkedIn
             </a>
             <a
+              className="nav-link"
+              href="https://www.youtube.com/@PradeepSharma-3"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              YouTube
+            </a>
+            {/* <a
               className="hover:text-[var(--accent-purple)] hover:underline"
               href="https://leetcode.com/u/Pradeep_kumarr_sharmaa"
               target="_blank"
               rel="noopener noreferrer"
             >
               Leetcode
-            </a>
+            </a> */}
           </div>
           <p className="text-xs text-[var(--text-muted)] uppercase tracking-widest font-light">
             © {new Date().getFullYear()} Pradeep Sharma — All rights reserved.

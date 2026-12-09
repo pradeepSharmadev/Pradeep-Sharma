@@ -23,14 +23,17 @@ const Navbar = () => {
           <Link href="/about" className="nav-link">
             About
           </Link>
-          <Link href="/works" className="nav-link">
+          {/* <Link href="/works" className="nav-link">
             Work
-          </Link>
+          </Link> */}
+          {/* coming soon once projects are ready and enough numbers of projects are available to show case */}
           <Link
-            href="/project-details/communication-platform"
+            // href="/project-details/communication-platform"
+            href="#portfolio"
             className="nav-link"
           >
-            Case-Study
+            Works
+            {/* Case-Study */}
           </Link>
           <Link href="#contact" className="nav-link">
             Contact
@@ -72,19 +75,21 @@ const Navbar = () => {
             >
               About
             </Link>
-            <Link
+            {/* <Link
               href="/works"
               onClick={() => setIsOpen(false)}
               className="nav-link"
             >
               Work
-            </Link>
+            </Link> */}
             <Link
-              href="/project-details/communication-platform"
+              // href="/project-details/communication-platform"
+              href="#portfolio"
               onClick={() => setIsOpen(false)}
               className="nav-link"
             >
-              Case-Study
+              Works
+              {/* Case-Study */}
             </Link>
             <Link
               href="#contact"
