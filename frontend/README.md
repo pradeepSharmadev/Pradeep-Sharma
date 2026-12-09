@@ -38,3 +38,5 @@ feat: implement project details page with new components including Navbar, Proje
 
 ## 9 Added updated Images
 feat: add new image assets including favicons and profile images for improved branding
+
+## update change in env
